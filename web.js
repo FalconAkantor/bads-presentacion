@@ -84,7 +84,7 @@
 
   /* Vídeo: vertical en el móvil, horizontal en lo demás */
   var v = $("video"), movil = matchMedia("(max-width:900px)");
-  function pon() { var f = movil.matches ? "movil" : "pc"; if (v.dataset.f === f || !v.paused) return; v.dataset.f = f; v.poster = "video/portada-" + f + ".jpg"; v.src = "video/bads-" + f + ".mp4"; } pon(); movil.addEventListener("change", pon);
+  function pon() { var f = movil.matches ? "movil" : "pc"; if (v.dataset.f === f || !v.paused) return; v.dataset.f = f; v.poster = "video/portada-" + f + ".jpg?v=3"; v.src = "video/bads-" + f + ".mp4?v=3"; } pon(); movil.addEventListener("change", pon);
   if (window.AJUSTES && AJUSTES.contacto) { $("#contacto").href = AJUSTES.contacto; $("#contacto").hidden = false; }
   document.fonts.ready.then(function () { lienzos.forEach(function (l) { l.sucio = true; }); }); requestAnimationFrame(bucle);
 })();
