@@ -48,15 +48,22 @@
   boton.addEventListener("click", function () {
     t0 = performance.now(); demo.sucio = true;
     if (fase === 0) {
-      fase = 1; demo.vivo = true; boton.disabled = true; boton.textContent = "Leyendo"; guia.textContent = "Mira cada caja: código, color y cuántas hay."; var f = $("#flash"); f.classList.remove("on"); void f.offsetWidth; if (!quieto) f.classList.add("on");
+      fase = 1; demo.vivo = true; boton.disabled = true; boton.textContent = "Leyendo"; guia.textContent = "Mira cada caja: código, color y cuántas hay."; var f = $("#flash"), dispara = function () { f.classList.remove("on"); void f.offsetWidth; if (!quieto) f.classList.add("on"); }; dispara(); espera(dispara, 620);
       [1, 2, 3, 4].forEach(function (n) { espera(function () { tabla(n); }, 500 + n * 620); });
       espera(function () { fase = 2; demo.sucio = true; boton.disabled = false; boton.textContent = "Preparar la reposición"; guia.textContent = "Faltan 4: dos negras, una hueso y una oliva. Y tú no has contado nada."; boton.focus({ preventScroll: true }); }, 3350);
     } else if (fase === 2) {
       fase = 3; boton.disabled = true; boton.textContent = "Reponiendo"; espera(function () { fase = 4; demo.vivo = false; demo.sucio = true; tabla(4, true); boton.disabled = false; boton.textContent = "Otra vez"; guia.textContent = "Listo. Expositor completo otra vez."; boton.focus({ preventScroll: true }); }, 2100);
-    } else { fase = 0; tabla(0); boton.textContent = "Hacer la foto"; guia.textContent = "Este expositor tiene huecos. Pulsa y mira lo que tarda en encontrarlos."; }
+    } else { fase = 0; tabla(0); boton.textContent = "Hacer las dos fotos"; guia.textContent = "Este expositor tiene huecos. Pulsa y mira lo que tarda en encontrarlos."; }
   });
 
-  lienzo("#c-camara", function (ctx, w, h, t) { var m = 26, y0 = h * .08, y1 = h * .8; E.dibuja(ctx, w, h, { giro: Math.sin(t / 2) * .12, cabeceo: .06, tope: .12, zona: { x: -w * .06, y: y0 + 8, w: w * 1.12, h: y1 - y0 - 16 }, estado: function (n) { return hueco[n] ? 0 : 1; } }); ctx.strokeStyle = E.HUESO; ctx.lineWidth = 4; [[m, y0, 1, 1], [w - m, y0, -1, 1], [m, y1, 1, -1], [w - m, y1, -1, -1]].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 30, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 30); ctx.stroke(); }); });
+  /* Cámara: el expositor entero y el recuadro baja de la mitad de arriba a la de abajo */
+  lienzo("#c-camara", function (ctx, w, h, t) {
+    var c = t % 6, a = quieto ? 0 : sal((c - 2.2) / 1) * (1 - sal((c - 5.2) / .8)), alto = Math.min(h * .76, w * 1.32), z0 = (h * .84 - alto) / 2 + 6, m = 12, f = alto * .56, y0 = z0 + a * (alto - f), y1 = y0 + f;
+    E.dibuja(ctx, w, h, { giro: 0, cabeceo: .06, tope: 0, zona: { x: 22, y: z0, w: w - 44, h: alto }, estado: function (n) { return hueco[n] ? 0 : 1; } });
+    ctx.fillStyle = "rgba(28,30,26,.5)"; ctx.fillRect(0, 0, w, y0); ctx.fillRect(0, y1, w, h - y1); ctx.fillRect(0, y0, m, f); ctx.fillRect(w - m, y0, m, f);
+    ctx.strokeStyle = E.HUESO; ctx.lineWidth = 4; [[m, y0, 1, 1], [w - m, y0, -1, 1], [m, y1, 1, -1], [w - m, y1, -1, -1]].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 30, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 30); ctx.stroke(); });
+    ctx.font = "14px DM, monospace"; ctx.textAlign = "center"; ctx.fillStyle = E.HUESO; ctx.fillText(a < .5 ? "Foto 1 de 2: arriba" : "Foto 2 de 2: abajo", w / 2, h * .84 - 4);
+  });
   lienzo("#c-lleno", function (ctx, w, h, t) { E.dibuja(ctx, w, h, { giro: Math.sin(t / 2.4) * .5, cabeceo: .13, tope: .5, zona: { x: 8, y: 14, w: w - 16, h: h - 22 }, panel: E.HUESO }); });
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { e[0].target.classList.add("ve"); o.disconnect(); } }, { threshold: .4 }).observe($(".chat"));
 
@@ -84,7 +91,7 @@
 
   /* Vídeo: vertical en el móvil, horizontal en lo demás */
   var v = $("video"), movil = matchMedia("(max-width:900px)");
-  function pon() { var f = movil.matches ? "movil" : "pc"; if (v.dataset.f === f || !v.paused) return; v.dataset.f = f; v.poster = "video/portada-" + f + ".jpg?v=3"; v.src = "video/bads-" + f + ".mp4?v=3"; } pon(); movil.addEventListener("change", pon);
+  function pon() { var f = movil.matches ? "movil" : "pc"; if (v.dataset.f === f || !v.paused) return; v.dataset.f = f; v.poster = "video/portada-" + f + ".jpg?v=4"; v.src = "video/bads-" + f + ".mp4?v=4"; } pon(); movil.addEventListener("change", pon);
   if (window.AJUSTES && AJUSTES.contacto) { $("#contacto").href = AJUSTES.contacto; $("#contacto").hidden = false; }
   document.fonts.ready.then(function () { lienzos.forEach(function (l) { l.sucio = true; }); }); requestAnimationFrame(bucle);
 })();

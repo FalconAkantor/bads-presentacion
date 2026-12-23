@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bads. Una foto basta.</title>
-<meta name="description" content="Así cuida Bads el expositor de gafas de tu farmacia: haces una foto, la inteligencia artificial cuenta lo que falta y nosotros preparamos la reposición.">
-<meta property="og:title" content="Bads. Una foto basta.">
+<title>Bads. Dos fotos bastan.</title>
+<meta name="description" content="Así cuida Bads el expositor de gafas de tu farmacia: haces dos fotos, la inteligencia artificial cuenta lo que falta y nosotros preparamos la reposición.">
+<meta property="og:title" content="Bads. Dos fotos bastan.">
 <meta property="og:description" content="Tú vendes. Nosotros contamos.">
 <meta property="og:image" content="https://falconakantor.github.io/bads-presentacion/img/portada.jpg">
 <meta property="og:url" content="https://falconakantor.github.io/bads-presentacion/">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#acd13f">
 <link rel="icon" href="img/icono.svg">
 <link rel="preload" href="fuentes/schibsted-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -26,7 +26,7 @@
 <main id="contenido">
 <section class="portada" id="arriba">
   <div class="lima p-tit">
-    <h1><span>Una foto<i class="barrita" aria-hidden="true"></i></span><span>basta.</span></h1>
+    <h1><span>Dos fotos<i class="barrita" aria-hidden="true"></i></span><span>bastan.</span></h1>
     <p>Tú atiendes tu farmacia. Nosotros cuidamos de que no falten gafas en tu expositor.</p>
   </div>
   <div class="gris p-lat"><p>Bads usa inteligencia artificial para saber qué falta en cada expositor, sin que nadie tenga que contar.</p></div>
@@ -44,9 +44,9 @@
 
 <section class="hueso demo" id="pruebalo">
   <div class="demo-txt">
-    <h2>Haz tú la foto.</h2>
+    <h2>Haz tú las fotos.</h2>
     <p id="demo-guia">Este expositor tiene huecos. Pulsa y mira lo que tarda en encontrarlos.</p>
-    <button type="button" class="boton" id="demo-boton">Hacer la foto</button>
+    <button type="button" class="boton" id="demo-boton">Hacer las dos fotos</button>
     <table class="mono" id="demo-tabla"><caption class="solo-lector">Resultado de la lectura</caption><thead><tr><th scope="col">Modelo</th><th scope="col">Hay</th><th scope="col">Faltan</th></tr></thead><tbody></tbody></table>
     <p class="mono nota">Ejemplo con modelos inventados.</p>
   </div>
@@ -56,8 +56,8 @@
 <div class="pasos" id="pasos">
   <section class="paso lima"><div><h2>Te llega un WhatsApp.</h2><p>Con un enlace solo para tu farmacia. Nada de descargar una aplicación ni de acordarte de otra contraseña.</p></div>
     <div class="tel"><div class="chat"><header><svg viewBox="2 2 103 33" aria-hidden="true"><path class="logo" fill-rule="evenodd"/></svg><span>Bads</span></header><p class="glo">Hola 👋, somos <b>Bads</b>, la óptica que gestiona el expositor de gafas de Farmacia del Faro.</p><p class="glo">Necesitamos que nos envíes fotos actualizadas de tu expositor para revisar el stock.</p><p class="glo enl">Tu enlace personal<small>Válido 24 horas</small></p></div></div></section>
-  <section class="paso gris"><div><h2>Haces la foto.</h2><p>De arriba abajo y con buena luz. ¿No cabe entero? Haz dos: si una balda sale repetida, no se cuenta dos veces.</p></div>
-    <div class="tel"><div class="camara"><canvas id="c-camara" role="img" aria-label="Cámara del móvil encuadrando el expositor"></canvas><i></i></div></div></section>
+  <section class="paso gris"><div><h2>Haces dos fotos.</h2><p>Una de la mitad de arriba y otra de la mitad de abajo, con buena luz. Si una balda sale en las dos, no se cuenta dos veces.</p></div>
+    <div class="tel"><div class="camara"><canvas id="c-camara" role="img" aria-label="Cámara del móvil: primero la mitad de arriba del expositor y después la de abajo"></canvas><i></i></div></div></section>
   <section class="paso oscuro"><div><h2>La IA cuenta.</h2><p>Lee el código de cada caja, reconoce el color y lo compara con lo que tu expositor debería tener. Si algo no se ve claro, lo revisa una persona.</p></div>
     <div class="tel"><div class="cuenta mono" aria-hidden="true"><p>Balda 1 <b>5 de 5</b></p><p>Balda 2 <b class="f">3 de 5</b></p><p>Balda 3 <b class="f">4 de 5</b></p><p>Balda 4 <b class="f">4 de 5</b></p><strong>Faltan 4</strong></div></div></section>
   <section class="paso lima"><div><h2>Preparamos lo que falta.</h2><p>La lista sale con cada modelo y cada color. Tú no has contado nada, no has apuntado nada y no has llamado a nadie.</p></div>
@@ -76,13 +76,13 @@
 
 <section class="oscuro panel">
   <h2>Y detrás, un sistema que no se despista.</h2>
-  <picture><source media="(max-width:700px)" srcset="img/panel-movil.webp?v=3"><img src="img/panel.webp?v=3" width="1670" height="745" loading="lazy" alt="Panel de control de Bads: mapa de España en 3D con las farmacias conectadas y el próximo mensaje automático"></picture>
+  <picture><source media="(max-width:700px)" srcset="img/panel-movil.webp?v=4"><img src="img/panel.webp?v=4" width="1670" height="745" loading="lazy" alt="Panel de control de Bads: mapa de España en 3D con las farmacias conectadas y el próximo mensaje automático"></picture>
   <div class="panel-txt"><p>Este es el panel de verdad, con farmacias inventadas. Desde aquí Bads ve cómo está cada expositor.</p><p>Repasa todas las farmacias cada diez minutos y solo escribe de lunes a viernes, de nueve a ocho.</p></div>
 </section>
 
 <section class="lima video" id="video">
   <h2>Míralo en un minuto.</h2>
-  <div class="cine"><video controls playsinline preload="none"><track kind="captions" srclang="es" label="Español" src="video/bads.vtt?v=3"></video></div>
+  <div class="cine"><video controls playsinline preload="none"><track kind="captions" srclang="es" label="Español" src="video/bads.vtt?v=4"></video></div>
 </section>
 
 <section class="gris dudas">
@@ -93,7 +93,7 @@
     <details><summary>¿Y si se me caduca el enlace?</summary><p>Cada enlace dura 24 horas. Con cada recordatorio te llega uno nuevo, y también puedes pedírselo a Bads.</p></details>
     <details><summary>¿Puedo contestar a ese WhatsApp?</summary><p>No, ese número solo envía avisos y nadie lo lee. Para cualquier cosa, habla con tu contacto de Bads.</p></details>
     <details><summary>¿Y si la inteligencia artificial se equivoca?</summary><p>Puede pasar: una caja tapada o un reflejo la confunden. Cuando tiene dudas lo dice, y entonces lo mira una persona de Bads.</p></details>
-    <details><summary>¿Qué tiene que salir en la foto?</summary><p>Solo el expositor, entero y de frente. Hazla cuando no haya nadie delante: no hace falta que salga ninguna persona.</p></details>
+    <details><summary>¿Cómo hago las fotos?</summary><p>Dos por expositor: una de la mitad de arriba y otra de la mitad de abajo, de frente y de cerca. Así se ven bien todas las baldas. Hazlas cuando no haya nadie delante: no hace falta que salga ninguna persona.</p></details>
   </div>
 </section>
 
@@ -108,6 +108,6 @@
   <p class="mono">Los datos de esta página son de ejemplo.<br>Festivos: <a href="https://festivos.io" target="_blank" rel="noopener">festivos.io</a> (CC BY 4.0).</p>
   <p class="mono">Aplicación desarrollada por<br><a href="https://www.linkedin.com/in/ignacio-b-baa5051b1/" target="_blank" rel="noopener">Ignacio B.</a></p>
 </footer>
-<script src="ajustes.js?v=3"></script><script src="logo.js?v=3"></script><script src="expositor.js?v=3"></script><script src="mapa-datos.js?v=3"></script><script src="web.js?v=3"></script>
+<script src="ajustes.js?v=4"></script><script src="logo.js?v=4"></script><script src="expositor.js?v=4"></script><script src="mapa-datos.js?v=4"></script><script src="web.js?v=4"></script>
 </body>
 </html>
