@@ -18,6 +18,7 @@ h2{font-size:clamp(42px,6vw,104px)}a{color:inherit}ol{list-style:none}button{fon
 
 .barra{position:fixed;z-index:50;inset:0 0 auto;display:flex;justify-content:space-between;padding:14px var(--m);pointer-events:none}
 .barra>*{pointer-events:auto;background:var(--carbon);color:var(--hueso);height:48px;display:flex;align-items:center}
+.barra::before{content:"";position:absolute;inset:0;background:var(--carbon);transform:translateY(-101%);transition:transform .3s var(--sal);z-index:-1;height:auto}.barra.baja::before{transform:none}.barra.baja{padding-top:6px;padding-bottom:6px}.barra{transition:padding .3s var(--sal)}
 .marca{padding:0 20px}.marca svg{height:24px;fill:var(--lima)}.barra nav a{height:100%;display:flex;align-items:center;padding:0 17px;font-size:16px;text-decoration:none;transition:background .2s,color .2s}.barra nav a:hover{background:var(--lima);color:var(--carbon)}
 
 .portada{display:grid;grid-template-columns:3fr 1fr;grid-template-rows:auto minmax(560px,72svh)}
@@ -42,7 +43,7 @@ h1{font-size:clamp(72px,min(15vw,29svh),290px);line-height:.84;letter-spacing:-.
 .chat{display:flex;flex-direction:column;gap:9px;background:#e2e4d8!important}.chat header{display:flex;align-items:center;gap:12px;padding:22px 18px 14px;background:var(--carbon);color:var(--hueso);font-size:17px}.chat header svg{width:52px;fill:var(--lima)}.glo{margin:0 14px;padding:11px 14px;background:#fff;border-radius:4px 14px 14px 14px;font-size:16px;line-height:1.35;letter-spacing:0}.glo b{font-weight:700}.chat .glo:first-of-type{margin-top:10px}.enl{background:var(--lima);font-weight:700}.enl small{display:block;font-weight:500;font-size:14px}
 .ve .glo{animation:globo .6s var(--sal) both}.ve .glo:nth-of-type(2){animation-delay:.35s}.ve .glo:nth-of-type(3){animation-delay:.7s}@keyframes globo{from{opacity:0;transform:translateY(18px)}}
 .camara{position:relative;background:var(--gris)!important}.camara canvas{width:100%;height:100%}.camara i{position:absolute;left:50%;bottom:22px;width:66px;height:66px;margin-left:-33px;border-radius:50%;background:var(--hueso);box-shadow:0 0 0 4px var(--carbon),0 0 0 8px var(--hueso)}
-.cuenta{display:flex;flex-direction:column;justify-content:center;padding:0 24px;background:var(--lima)!important;font-size:17px}.cuenta p{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1.5px solid var(--carbon)}.cuenta b{font-weight:400}.cuenta strong{font:500 62px/1 SG,Arial,sans-serif;letter-spacing:-.055em;margin-top:30px}.cuenta .f::before{content:"";display:inline-block;width:9px;height:9px;background:var(--carbon);margin-right:9px;transform:skewX(-24deg)}
+.cuenta{display:flex;flex-direction:column;justify-content:center;padding:0 24px;background:var(--lima)!important;font-size:17px}.cuenta p{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1.5px solid var(--carbon)}.cuenta b{font-weight:400}.cuenta strong{white-space:nowrap;font:500 52px/1 SG,Arial,sans-serif;letter-spacing:-.055em;margin-top:30px}.cuenta .f::before{content:"";display:inline-block;width:9px;height:9px;background:var(--carbon);margin-right:9px;transform:skewX(-24deg)}
 .fig-lleno{height:min(80svh,760px)}.fig-lleno canvas{width:100%;height:100%}
 
 .mapa{position:relative;display:grid;grid-template-columns:1fr 1.25fr;min-height:100svh}.mapa-txt{padding:clamp(90px,10vw,150px) 0 60px var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:28px}.mapa-txt>p{max-width:23em}.mapa-fig{min-height:480px;position:relative;overflow:hidden}.mapa-fig canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -61,4 +62,5 @@ h1{font-size:clamp(72px,min(15vw,29svh),290px);line-height:.84;letter-spacing:-.
 .mapa-txt{padding:80px var(--m) 0}.mapa-fig{height:96vw;min-height:0}.mapa-res{min-height:4.6em;margin-top:0}
 .cine{aspect-ratio:9/16;width:auto;max-height:86svh;margin:auto}.pie{grid-template-columns:1fr}
 }
+@media(max-height:680px){.paso{position:static;min-height:0;padding-top:80px}.tel{height:520px;width:auto;max-height:none}.fig-lleno{height:520px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.paso{position:static}}

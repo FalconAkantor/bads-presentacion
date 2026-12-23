@@ -10,6 +10,13 @@
     var yaw = o.giro || 0, cab = o.cabeceo === undefined ? .1 : o.cabeceo, zoom = o.zoom || 1, esc = Math.min(w / 3.9, h / 5.1) * zoom, cx = w * (o.cx || .5), cy = h * (o.cy || .5), D = 9;
     var sy = Math.sin(yaw), cyw = Math.cos(yaw), sp = Math.sin(cab), cp = Math.cos(cab), linea = Math.max(1.2, esc * .017), fondo = o.fondo || GRIS;
     function P(x, y, z) { var X = x * cyw + z * sy, Z = -x * sy + z * cyw, Y = y * cp - Z * sp; Z = y * sp + Z * cp; var k = D / (D - Z) * esc; return [cx + X * k, cy - Y * k]; }
+    /* o.zona = {x, y, w, h}: el expositor entero cabe siempre ahí, gire lo que gire hasta o.tope */
+    if (o.zona) {
+      var ex = AN / 2 + .1, sue = -AL / 2 - .5, le = o.lectura ? .27 : 0, lim = [1e9, -1e9, 1e9, -1e9], tp = o.tope || 0; esc = 1; cx = cy = 0;
+      for (var g0 = -3; g0 <= 3; g0++) { sy = Math.sin(tp * g0 / 3); cyw = Math.cos(tp * g0 / 3); [[ex, AL / 2 + .62, -.34], [ex, AL / 2 + .62, .16], [ex + le, AL / 2, .4], [ex + le, -AL / 2, .4], [ex * .8, sue, .62], [ex * .8, sue, -.5], [ex + .35, sue, -.7], [ex + .4, sue, 1]].forEach(function (p) { [-1, 1].forEach(function (k) { var q = P(p[0] * k, p[1], p[2]); lim[0] = Math.min(lim[0], q[0]); lim[1] = Math.max(lim[1], q[0]); lim[2] = Math.min(lim[2], q[1]); lim[3] = Math.max(lim[3], q[1]); }); }); }
+      sy = Math.sin(yaw); cyw = Math.cos(yaw); esc = Math.min((o.zona.w - 8) / (lim[1] - lim[0]), (o.zona.h - 8) / (lim[3] - lim[2])) * zoom; linea = Math.max(1.2, esc * .017);
+      cx = o.zona.x + o.zona.w / 2 - esc * (lim[0] + lim[1]) / 2; cy = o.zona.y + o.zona.h / 2 - esc * (lim[2] + lim[3]) / 2;
+    }
     function cara(pts, relleno, borde, g) { ctx.beginPath(); pts.forEach(function (p, i) { var q = P(p[0], p[1], p[2]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); if (relleno) { ctx.fillStyle = relleno; ctx.fill(); } if (borde) { ctx.strokeStyle = borde; ctx.lineWidth = g || linea; ctx.stroke(); } }
     function caja(x0, x1, y0, y1, z0, z1, f, l, t) {
       if (yaw < 0) cara([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], l, CARBON); else cara([[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], l, CARBON);
@@ -25,7 +32,7 @@
     }
     /* sombra, pie, fondo y cabecera */
     var X = AN / 2 + .1, B = -AL / 2;
-    ctx.globalAlpha = .16; cara([[-X - .35, B - .5, -.7], [X + .35, B - .5, -.7], [X + .75, B - .5, 1], [-X - .1, B - .5, 1]], CARBON); ctx.globalAlpha = 1;
+    ctx.globalAlpha = .16; cara([[-X - .35, B - .5, -.7], [X + .35, B - .5, -.7], [X + .4, B - .5, 1], [-X - .1, B - .5, 1]], CARBON); ctx.globalAlpha = 1;
     caja(-X * .8, X * .8, B - .5, B - .36, -.5, .62, CARBON, CARBON, "#3b3f36"); caja(-.35, .35, B - .36, B, -.3, .05, "#3b3f36", CARBON, CARBON);
     caja(-X, X, B, AL / 2, -.34, -.12, o.panel || HUESO, CARBON, HUESO);
     for (var f = 0; f < FILAS; f++) {

@@ -4,6 +4,8 @@
   document.querySelectorAll(".logo").forEach(function (p) { p.setAttribute("d", window.BADS_LOGO); });
   var limita = function (v) { return Math.max(0, Math.min(1, v)); }, sal = function (v) { v = limita(v); return 1 - Math.pow(1 - v, 4); };
 
+  var barra = $(".barra"), alto = function () { barra.classList.toggle("baja", scrollY > 30); }; addEventListener("scroll", alto, { passive: true }); alto();
+
   /* Cada canvas se dibuja solo cuando se ve. */
   var lienzos = [];
   function lienzo(sel, pinta) {
@@ -22,7 +24,7 @@
   var hueco = { 6: 1, 8: 1, 12: 1, 19: 1 };
   lienzo("#c-portada", function (ctx, w, h, t) {
     var c = t % 11, lee = (c - 1) / 4, llega = function (n) { return hueco[n] ? sal((c - 5.6 - [6, 8, 12, 19].indexOf(n) * .3) / .9) * (1 - limita((c - 10.3) / .6)) : 1; };
-    E.dibuja(ctx, w, h, { giro: quieto ? -.42 : Math.sin(t / 3.2 - .8) * .55, cabeceo: .13, zoom: w > 700 ? 1.32 : 1.02, cy: w > 700 ? .57 : .5, lee: quieto ? null : lee, estado: llega });
+    E.dibuja(ctx, w, h, { giro: quieto ? -.42 : Math.sin(t / 3.2 - .8) * .55, cabeceo: .13, tope: .55, lectura: 1, zona: { x: 14, y: h * .05, w: w - 28, h: h * .9 }, lee: quieto ? null : lee, estado: llega });
   });
   $(".parar").addEventListener("click", function () { parado = !parado; this.setAttribute("aria-pressed", parado); this.textContent = parado ? "Seguir movimiento" : "Parar movimiento"; });
   if (quieto) $(".parar").hidden = true;
@@ -37,7 +39,7 @@
   function tabla(n, lleno) { cuerpo.textContent = ""; MOD.forEach(function (m, i) { var tr = document.createElement("tr"), v = i < n, hay = lleno ? 5 : m[1]; [m[0], v ? String(hay) : "…", v ? String(5 - hay) : "…"].forEach(function (x, j) { var td = document.createElement("td"); td.textContent = x; if (j === 2 && v && hay < 5) td.className = "falta"; tr.appendChild(td); }); cuerpo.appendChild(tr); }); }
   tabla(0);
   var demo = lienzo("#c-demo", function (ctx, w, h, t, l) {
-    var s = (performance.now() - t0) / 1000, o = { giro: quieto ? -.3 : -.3 + Math.sin(t / 2.6) * .07, cabeceo: .1, zoom: w > 500 ? .95 : 1, cy: w > 500 ? .53 : .54 };
+    var s = (performance.now() - t0) / 1000, o = { giro: quieto ? -.3 : -.3 + Math.sin(t / 2.6) * .07, cabeceo: .1, tope: .38, lectura: 1, zona: { x: 14, y: 72, w: w - 28, h: h - 96 } };
     if (fase === 1) { o.giro *= 1 - sal(s / .6); o.lee = quieto ? 1.05 : (s - .5) / 2.6; } if (fase === 2) { o.giro = 0; o.lee = 1.05; } if (fase === 3 || fase === 4) o.giro *= sal(s / 1.4);
     o.estado = function (n) { return !hueco[n] ? 1 : fase < 3 ? 0 : quieto || fase === 4 ? 1 : sal((s - [6, 8, 12, 19].indexOf(n) * .28) / .9); };
     E.dibuja(ctx, w, h, o); return fase === 1 || fase === 3;
@@ -54,8 +56,8 @@
     } else { fase = 0; tabla(0); boton.textContent = "Hacer la foto"; guia.textContent = "Este expositor tiene huecos. Pulsa y mira lo que tarda en encontrarlos."; }
   });
 
-  lienzo("#c-camara", function (ctx, w, h, t) { var m = 26, y0 = h * .08, y1 = h * .8; E.dibuja(ctx, w, h, { giro: Math.sin(t / 2) * .12, cabeceo: .06, cy: .43, zoom: 1.04 + Math.sin(t / 3) * .03, estado: function (n) { return hueco[n] ? 0 : 1; } }); ctx.strokeStyle = E.HUESO; ctx.lineWidth = 4; [[m, y0, 1, 1], [w - m, y0, -1, 1], [m, y1, 1, -1], [w - m, y1, -1, -1]].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 30, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 30); ctx.stroke(); }); });
-  lienzo("#c-lleno", function (ctx, w, h, t) { E.dibuja(ctx, w, h, { giro: Math.sin(t / 2.4) * .5, cabeceo: .13, panel: E.HUESO }); });
+  lienzo("#c-camara", function (ctx, w, h, t) { var m = 26, y0 = h * .08, y1 = h * .8; E.dibuja(ctx, w, h, { giro: Math.sin(t / 2) * .12, cabeceo: .06, tope: .12, zona: { x: -w * .06, y: y0 + 8, w: w * 1.12, h: y1 - y0 - 16 }, estado: function (n) { return hueco[n] ? 0 : 1; } }); ctx.strokeStyle = E.HUESO; ctx.lineWidth = 4; [[m, y0, 1, 1], [w - m, y0, -1, 1], [m, y1, 1, -1], [w - m, y1, -1, -1]].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 30, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 30); ctx.stroke(); }); });
+  lienzo("#c-lleno", function (ctx, w, h, t) { E.dibuja(ctx, w, h, { giro: Math.sin(t / 2.4) * .5, cabeceo: .13, tope: .5, zona: { x: 8, y: 14, w: w - 16, h: h - 22 }, panel: E.HUESO }); });
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { e[0].target.classList.add("ve"); o.disconnect(); } }, { threshold: .4 }).observe($(".chat"));
 
   /* Mapa de festivos: fechas reales de 2027 */
