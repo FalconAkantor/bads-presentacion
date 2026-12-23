@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bads. Una foto basta.</title>
+<meta name="description" content="Así cuida Bads el expositor de gafas de tu farmacia: haces una foto, la inteligencia artificial cuenta lo que falta y nosotros preparamos la reposición.">
+<meta property="og:title" content="Bads. Una foto basta.">
+<meta property="og:description" content="Tú vendes. Nosotros contamos.">
+<meta property="og:image" content="https://falconakantor.github.io/bads-presentacion/img/portada.jpg">
+<meta property="og:url" content="https://falconakantor.github.io/bads-presentacion/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#acd13f">
+<link rel="icon" href="img/icono.svg">
+<link rel="preload" href="fuentes/schibsted-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="#arriba" aria-label="Bads, ir al principio"><svg viewBox="2 2 103 33" aria-hidden="true"><path class="logo" fill-rule="evenodd"/></svg></a>
+  <nav aria-label="Principal"><a href="#pruebalo">Pruébalo</a><a href="#pasos">Cómo funciona</a><a href="#espana">Festivos</a><a href="#video">Vídeo</a></nav>
+</header>
+
+<main id="contenido">
+<section class="portada" id="arriba">
+  <div class="lima p-tit">
+    <h1><span>Una foto<i class="barrita" aria-hidden="true"></i></span><span>basta.</span></h1>
+    <p>Tú atiendes tu farmacia. Nosotros cuidamos de que no falten gafas en tu expositor.</p>
+  </div>
+  <div class="gris p-lat"><p>Bads usa inteligencia artificial para saber qué falta en cada expositor, sin que nadie tenga que contar.</p></div>
+  <div class="gris p-fig"><canvas id="c-portada" role="img" aria-label="Expositor de gafas de Bads girando mientras se lee balda a balda"></canvas><button type="button" class="parar" aria-pressed="false">Parar movimiento</button></div>
+  <div class="oscuro p-lista">
+    <h2>De qué nos encargamos</h2>
+    <ol class="mono" id="lista"><li>Avisarte a tiempo</li><li>Leer cada código</li><li>Reconocer el color</li><li>Contar las unidades</li><li>Ver qué falta</li><li>Preparar la reposición</li><li>Respetar tus festivos</li><li>Recordártelo si se te pasa</li></ol>
+    <p class="mono lectura" id="lectura" aria-hidden="true"></p>
+  </div>
+</section>
+
+<section class="oscuro frase">
+  <p class="gigante">Vendes unas gafas. Queda un hueco. <em>Un hueco no vende.</em></p>
+</section>
+
+<section class="hueso demo" id="pruebalo">
+  <div class="demo-txt">
+    <h2>Haz tú la foto.</h2>
+    <p id="demo-guia">Este expositor tiene huecos. Pulsa y mira lo que tarda en encontrarlos.</p>
+    <button type="button" class="boton" id="demo-boton">Hacer la foto</button>
+    <table class="mono" id="demo-tabla"><caption class="solo-lector">Resultado de la lectura</caption><thead><tr><th scope="col">Modelo</th><th scope="col">Hay</th><th scope="col">Faltan</th></tr></thead><tbody></tbody></table>
+    <p class="mono nota">Ejemplo con modelos inventados.</p>
+  </div>
+  <div class="demo-fig"><canvas id="c-demo" role="img" aria-label="Expositor de ejemplo con cuatro huecos"></canvas><div class="flash" id="flash"></div></div>
+</section>
+
+<div class="pasos" id="pasos">
+  <section class="paso lima"><div><h2>Te llega un WhatsApp.</h2><p>Con un enlace solo para tu farmacia. Nada de descargar una aplicación ni de acordarte de otra contraseña.</p></div>
+    <div class="tel"><div class="chat"><header><svg viewBox="2 2 103 33" aria-hidden="true"><path class="logo" fill-rule="evenodd"/></svg><span>Bads</span></header><p class="glo">Hola 👋, somos <b>Bads</b>, la óptica que gestiona el expositor de gafas de Farmacia del Faro.</p><p class="glo">Necesitamos que nos envíes fotos actualizadas de tu expositor para revisar el stock.</p><p class="glo enl">Tu enlace personal<small>Válido 24 horas</small></p></div></div></section>
+  <section class="paso gris"><div><h2>Haces la foto.</h2><p>De arriba abajo y con buena luz. ¿No cabe entero? Haz dos: si una balda sale repetida, no se cuenta dos veces.</p></div>
+    <div class="tel"><div class="camara"><canvas id="c-camara" role="img" aria-label="Cámara del móvil encuadrando el expositor"></canvas><i></i></div></div></section>
+  <section class="paso oscuro"><div><h2>La IA cuenta.</h2><p>Lee el código de cada caja, reconoce el color y lo compara con lo que tu expositor debería tener. Si algo no se ve claro, lo revisa una persona.</p></div>
+    <div class="tel"><div class="cuenta mono" aria-hidden="true"><p>Balda 1 <b>5 de 5</b></p><p>Balda 2 <b class="f">3 de 5</b></p><p>Balda 3 <b class="f">4 de 5</b></p><p>Balda 4 <b class="f">4 de 5</b></p><strong>Faltan 4</strong></div></div></section>
+  <section class="paso lima"><div><h2>Preparamos lo que falta.</h2><p>La lista sale con cada modelo y cada color. Tú no has contado nada, no has apuntado nada y no has llamado a nadie.</p></div>
+    <div class="fig-lleno"><canvas id="c-lleno" role="img" aria-label="Expositor completo"></canvas></div></section>
+</div>
+
+<section class="hueso mapa" id="espana">
+  <div class="mapa-txt">
+    <h2>Si en tu pueblo es fiesta, no te escribimos.</h2>
+    <p>Conocemos los festivos nacionales, los de cada comunidad y los locales de cada municipio, según se van publicando. Elige un día de 2027.</p>
+    <div class="dias" id="dias" role="group" aria-label="Día de ejemplo"></div>
+    <p class="mapa-res" id="mapa-res" role="status"></p>
+  </div>
+  <div class="mapa-fig"><canvas id="c-mapa" role="img" aria-label="Mapa de España con las ciudades donde ese día es fiesta"></canvas></div>
+</section>
+
+<section class="oscuro panel">
+  <h2>Y detrás, un sistema que no se despista.</h2>
+  <picture><source media="(max-width:700px)" srcset="img/panel-movil.webp"><img src="img/panel.webp" width="1670" height="745" loading="lazy" alt="Panel de control de Bads: mapa de España en 3D con las farmacias conectadas y el próximo mensaje automático"></picture>
+  <div class="panel-txt"><p>Este es el panel de verdad, con farmacias inventadas. Desde aquí Bads ve cómo está cada expositor.</p><p>Repasa todas las farmacias cada diez minutos y solo escribe de lunes a viernes, de nueve a ocho.</p></div>
+</section>
+
+<section class="lima video" id="video">
+  <h2>Míralo en un minuto.</h2>
+  <div class="cine"><video controls playsinline preload="none"><track kind="captions" srclang="es" label="Español" src="video/bads.vtt"></video></div>
+</section>
+
+<section class="gris dudas">
+  <h2>Lo que nos vais a preguntar</h2>
+  <div>
+    <details><summary>¿Tengo que instalar algo?</summary><p>No. El enlace se abre en el navegador del móvil. Tampoco hay usuario ni contraseña.</p></details>
+    <details><summary>¿Cada cuánto me vais a escribir?</summary><p>Lo normal es una vez cada 45 días, más o menos. Si no has podido mandar las fotos, te lo recordamos unas pocas veces y paramos.</p></details>
+    <details><summary>¿Y si se me caduca el enlace?</summary><p>Cada enlace dura 24 horas. Con cada recordatorio te llega uno nuevo, y también puedes pedírselo a Bads.</p></details>
+    <details><summary>¿Puedo contestar a ese WhatsApp?</summary><p>No, ese número solo envía avisos y nadie lo lee. Para cualquier cosa, habla con tu contacto de Bads.</p></details>
+    <details><summary>¿Y si la inteligencia artificial se equivoca?</summary><p>Puede pasar: una caja tapada o un reflejo la confunden. Cuando tiene dudas lo dice, y entonces lo mira una persona de Bads.</p></details>
+    <details><summary>¿Qué tiene que salir en la foto?</summary><p>Solo el expositor, entero y de frente. Hazla cuando no haya nadie delante: no hace falta que salga ninguna persona.</p></details>
+  </div>
+</section>
+
+<section class="lima cierre">
+  <p class="gigante">Tú vendes.<br>Nosotros contamos.</p>
+  <a class="boton" id="contacto" hidden>Quiero un expositor de Bads</a>
+</section>
+</main>
+
+<footer class="oscuro pie">
+  <svg viewBox="2 2 103 33" role="img" aria-label="Bads"><path class="logo" fill-rule="evenodd"/></svg>
+  <p class="mono">Los datos de esta página son de ejemplo.<br>Festivos: <a href="https://festivos.io" target="_blank" rel="noopener">festivos.io</a> (CC BY 4.0).</p>
+  <p class="mono">Aplicación desarrollada por<br><a href="https://www.linkedin.com/in/ignacio-b-baa5051b1/" target="_blank" rel="noopener">Ignacio B.</a></p>
+</footer>
+<script src="ajustes.js"></script><script src="logo.js"></script><script src="expositor.js"></script><script src="mapa-datos.js"></script><script src="web.js"></script>
+</body>
+</html>
